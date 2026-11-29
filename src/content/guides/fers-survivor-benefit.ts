@@ -2,7 +2,7 @@ import { defineGuide } from '../../lib/page-types';
 import { KIT as K } from '../../lib/kit';
 
 const S = K.P.fers.survivor;
-const p0 = (x: number) => `${K.dec(x * 100, 0)} %`;
+const p0 = (x: number) => `${K.dec(x * 100, 0)}%`;
 const ann = 3200; // example unreduced monthly annuity
 const fullCost = ann * S.fullCost, fullBen = ann * S.fullBenefit;
 const partCost = ann * S.partialCost, partBen = ann * S.partialBenefit;
@@ -38,13 +38,13 @@ export default defineGuide({
 ${h.table(['Election', 'Your annuity is cut by', `On ${K.usd(ann)}/mo`, 'Spouse receives', `On ${K.usd(ann)}/mo`], [
   ['Full', p0(S.fullCost), `-${K.usd(fullCost)}`, p0(S.fullBenefit), K.usd(fullBen)],
   ['Partial', p0(S.partialCost), `-${K.usd(partCost)}`, p0(S.partialBenefit), K.usd(partBen)],
-  ['None (spouse consent)', '0 %', K.usd(0), '0 %', K.usd(0)],
+  ['None (spouse consent)', '0%', K.usd(0), '0%', K.usd(0)],
 ], 'FERS survivor elections for a current spouse.', ['l', 'r', 'r', 'r', 'r'])}
 <h2>How OPM applies the cost</h2>
 <p>The reduction is set by ${h.src('usc_8419', '5 U.S.C. 8419')}: ${p0(S.fullCost)} for a full survivor annuity and a smaller share, ${p0(S.partialCost)}, for a partial one. In the computation, OPM applies it after the age reduction of an MRA+10 or early deferred annuity, and the ${h.src('opm_handbook_50', 'handbook worksheets')} use the annuity after that age reduction as the base for the survivor. In practice, a retiree born in 1968 who leaves at the MRA with 16 years and a ${K.usd(90000)} high-3 has an unreduced annuity of ${K.usd(m.gross)}, ${K.usd(mBase)} after the age cut. The full survivor cost is ${K.usd(m.survivorCut)} a year, and the survivor annuity is ${p0(S.fullBenefit)} of ${K.usd(mBase)}, about ${K.usd(mBase * S.fullBenefit / 12)} a month. For an immediate unreduced annuity there is no age cut: with 30 years and a ${K.usd(110000)} high-3, the annuity of ${K.usd(i.gross)} becomes ${K.usd(i.net)}, and the survivor would receive ${K.usd(Math.floor(i.survivorAnnuity / 12))} a month. The handbook adds that the survivor annuity includes the COLAs the retiree received before death.</p>
 ${h.mini('survivor', { t: 'Cost and value of your election', p: ['ann', 'sv'], d: { ann: 2800, sv: 'partial' } })}
 <h2>The break-even in years</h2>
-<p>Both options are priced the same way: the yearly cost is ${K.dec(ratio * 100, 0)} % of the yearly survivor benefit. Each year your survivor collects therefore repays ${K.dec(1 / ratio, 0)} years of reduction. If you draw your annuity for 20 years, the election pays for itself once your spouse has drawn ${K.dec(r20, 0)} years; after 25 years of retirement, ${K.dec(r25, 0)} years. COLAs raise both the cost and the benefit in the same proportion and do not change this ratio. The comparison leaves out what matters most to many couples: the survivor annuity is the income that keeps paying when your own stops, and it carries health coverage with it.</p>
+<p>Both options are priced the same way: the yearly cost is ${K.dec(ratio * 100, 0)}% of the yearly survivor benefit. Each year your survivor collects therefore repays ${K.dec(1 / ratio, 0)} years of reduction. If you draw your annuity for 20 years, the election pays for itself once your spouse has drawn ${K.dec(r20, 0)} years; after 25 years of retirement, ${K.dec(r25, 0)} years. COLAs raise both the cost and the benefit in the same proportion and do not change this ratio. The comparison leaves out what matters most to many couples: the survivor annuity is the income that keeps paying when your own stops, and it carries health coverage with it.</p>
 <h2>Health coverage after your death</h2>
 <p>OPM's rule is direct: a surviving spouse can keep health benefits only if a monthly survivor annuity, or the basic employee death benefit, is payable, if your enrollment was Self and Family or Self Plus One on the date of death, and if the spouse was covered under it. The premiums are then taken from the survivor annuity. A couple who waive the survivor annuity to keep ${K.usd(fullCost)} a month may also be giving up the spouse's health plan. The partial election keeps that link at half the cost of the full one.</p>
 <h2>When the reduction stops</h2>

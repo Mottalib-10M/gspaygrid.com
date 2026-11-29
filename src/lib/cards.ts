@@ -5,6 +5,6 @@ import { formatDecimal, formatMoney } from './format';
 export function cardOf(id: string): string {
   const g = guideById(id); if (g) return g.card;
   const gr = gradePageById(id); if (gr) return `${formatMoney(pay(gr.grade, 1, 'RUS').annual)} to ${formatMoney(Math.min(CAP, pay(gr.grade, 10, 'SF').annual))} in 2026, depending on step and locality.`;
-  const a = areaPageById(id); if (a) { const x = areaBySlug(a.slug)!; return `${formatDecimal(x.pct, 2)} % locality pay; GS-12 step 1 at ${formatMoney(pay(12, 1, x.code).annual)}.`; }
+  const a = areaPageById(id); if (a) { const x = areaBySlug(a.slug)!; return `${formatDecimal(x.pct, 2)}% locality pay; GS-12 step 1 at ${formatMoney(pay(12, 1, x.code).annual)}.`; }
   return '';
 }

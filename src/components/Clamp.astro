@@ -9,8 +9,9 @@ import { t } from '../i18n/ui';
 import type { Locale } from '../i18n/routes';
 interface Props { text: string; lang: Locale; id: string; sentences?: number; class?: string }
 const { text, lang, id, sentences = 1, class: cls = '' } = Astro.props;
-// Coupe entre deux phrases : ponctuation finale, espace, puis majuscule. « 21,2 % » ou « 21.2% » ne coupent pas.
-const parts = text.split(/(?<=[.!?])\s+(?=\p{Lu})/u);
+// Coupe entre deux phrases : ponctuation finale, espace, puis majuscule. « 21,2% » ou « 21.2% » ne coupent pas.
+// Abréviations (« Miami-Port St. Lucie », « U.S. ») : pas une fin de phrase (check-premier-ecran, 2026-11-29).
+const parts = text.split(/(?<=[.!?])(?<!\b(?:St|Ft|Mt|Dr|Mr|Mrs|Ms|Jr|Sr|No|vs|U\.S|D\.C)\.)\s+(?=\p{Lu})/u);
 const head = parts.slice(0, sentences).join(' ').trim();
 const rest = parts.slice(sentences).join(' ').trim();
 ---

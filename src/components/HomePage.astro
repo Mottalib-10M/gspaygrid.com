@@ -23,15 +23,17 @@ const sources = x.sources.map((k) => ({ name: SOURCES[k].label, url: SOURCES[k].
 const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(x.faqs, lang)];
 const facts = x.facts(h);
 const withPage = new Set(AREA_PAGES.map((a) => a.slug));
-const ranked = [...K.AREAS].sort((a, b) => b.pct - a.pct).map((a, i) => [String(i + 1), withPage.has(a.slug) ? `<a href="${route(areaId(a.slug), lang)}">${a.short}</a>` : a.short, `${K.dec(a.pct, 2)} %`, K.usd(K.pay(7, 1, a.code).annual), K.usd(K.pay(12, 1, a.code).annual), K.usd(K.pay(15, 10, a.code).annual)]);
+const ranked = [...K.AREAS].sort((a, b) => b.pct - a.pct).map((a, i) => [String(i + 1), withPage.has(a.slug) ? `<a href="${route(areaId(a.slug), lang)}">${a.short}</a>` : a.short, `${K.dec(a.pct, 2)}%`, K.usd(K.pay(7, 1, a.code).annual), K.usd(K.pay(12, 1, a.code).annual), K.usd(K.pay(15, 10, a.code).annual)]);
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={x.faqs} sources={sources}>
-  <header class="mb-4">
+  <Fragment slot="bandeau">
+    <header>
     <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
     <p class="mt-1 text-sm text-navy-600">Rebuilt from the 2026 OPM tables and locality definitions · <a href={route('method', lang)} class="underline">How the figures are built</a> · <a href={route('about', lang)} class="underline">Who publishes this</a></p>
   </header>
-  <div data-outil data-chrome><Tool kind="gs" idPrefix="home" /></div>
+    <div data-outil data-chrome class="mt-4"><Tool kind="gs" idPrefix="home" /></div>
+  </Fragment>
   <dl data-chrome class="my-6 grid grid-cols-2 border-y border-navy-200 py-3 text-sm sm:grid-cols-4">
     {facts.map((f) => <div class="px-2 py-1"><dt class="text-navy-600">{f.k}</dt><dd class="font-serif text-lg font-bold text-navy-900"><Fragment set:html={f.v} /></dd></div>)}
   </dl>

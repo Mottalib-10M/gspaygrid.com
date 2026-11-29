@@ -34,18 +34,20 @@ const t26 = payTable(a.code);
 const rows = t26.map((r, g) => [`GS-${g + 1}`, ...r.map((x) => usd(x))]);
 ---
 <PageLayout title={def.title} description={def.description} lang={lang} jsonLd={jsonLd} faqs={def.faqs} related={related} sources={sources} breadcrumbs={[{ label: label('locality-pay'), href: route('locality-pay', lang) }, { label: a.short }]}>
-  <article>
-    <header class="mb-4">
+  <Fragment slot="bandeau">
+    <header>
       <h1 class="font-serif text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1>
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{def.intro}</p>
     </header>
-    <div data-outil data-chrome class="mb-4"><Tool kind="gs" arg={{ st: where[0], co: where[1] }} idPrefix={`a-${a.code}`} /></div>
+    <div data-outil data-chrome class="mt-4"><Tool kind="gs" arg={{ st: where[0], co: where[1] }} idPrefix={`a-${a.code}`} /></div>
+  </Fragment>
+  <article>
     <p class="mb-6 text-sm text-navy-600">{ui.reviewedBy} <a href={route('about', lang)} class="underline hover:text-navy-900">{AUTHOR_NAME}</a> · <a href={route('method', lang)} class="underline hover:text-navy-900">{label('method')}</a> · OPM table {a.code} and the 2026 locality definitions</p>
     <Clamp text={def.resume} lang={lang} id={`clamp-${a.code}`} class="mb-8" />
     <Body html={def.body(helpers())} path={path} />
     <section class="mt-10" data-chrome>
       <h2 class="font-serif text-2xl font-bold text-navy-900">2026 GS pay table for {a.short}</h2>
-      <Fragment set:html={table(['Grade', ...Array.from({ length: 10 }, (_, i) => `Step ${i + 1}`)], rows, `${a.name}: base table plus ${a.pct} %, capped at ${usd(CAP)}. GS-1 to GS-4 follow table 001M where it is higher.`, ['l', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r'])} />
+      <Fragment set:html={table(['Grade', ...Array.from({ length: 10 }, (_, i) => `Step ${i + 1}`)], rows, `${a.name}: base table plus ${a.pct}%, capped at ${usd(CAP)}. GS-1 to GS-4 follow table 001M where it is higher.`, ['l', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r', 'r'])} />
       {counties.length > 0 && <h3 class="mt-8 font-serif text-xl font-bold text-navy-900">Counties and cities in this area</h3>}
       {counties.map((c) => <p class="mt-2 text-sm text-navy-700"><strong>{STATE_NAMES[c.st] ?? c.st}:</strong> {c.names.join(', ')}.</p>)}
     </section>

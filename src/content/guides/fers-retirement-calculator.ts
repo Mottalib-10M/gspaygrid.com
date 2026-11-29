@@ -4,8 +4,8 @@ import { KIT as K } from '../../lib/kit';
 const P = K.P;
 const F = P.fers;
 const ex = P.ssa.earningsTest.exempt2026;
-const p1 = (x: number) => `${K.dec(x * 100, 1)} %`;
-const p0 = (x: number) => `${K.dec(x * 100, 0)} %`;
+const p1 = (x: number) => `${K.dec(x * 100, 1)}%`;
+const p0 = (x: number) => `${K.dec(x * 100, 0)}%`;
 
 // A: MRA with 30 years, 1970, high-3 $110,000, 1,200 hours of sick leave, full survivor, SSA $1,900
 const a = K.fers({ birthYear: 1970, retireAgeMonths: 57 * 12, serviceMonths: 360, high3: 110000, sickHours: 1200, survivor: 'full', ss62: 1900 });

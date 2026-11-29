@@ -1,6 +1,6 @@
 /**
- * TSP agency contributions for FERS employees (5 U.S.C. 8432(c)): 1 % automatic, then 100 % of the first
- * 3 % you contribute and 50 % of the next 2 %. Limits: params-2026.json > tsp.
+ * TSP agency contributions for FERS employees (5 U.S.C. 8432(c)): 1% automatic, then 100% of the first
+ * 3% you contribute and 50% of the next 2%. Limits: params-2026.json > tsp.
  */
 import P from '../../data/params-2026.json';
 
@@ -11,7 +11,7 @@ export function agencyMatch(salary: number, employeePct: number) {
   const employee = salary * c;
   return { employee, auto, match, agency: auto + match, total: employee + auto + match };
 }
-/** Missed match when contributing less than 5 %. */
+/** Missed match when contributing less than 5%. */
 export function missedMatch(salary: number, employeePct: number) {
   return agencyMatch(salary, 5).match - agencyMatch(salary, employeePct).match;
 }

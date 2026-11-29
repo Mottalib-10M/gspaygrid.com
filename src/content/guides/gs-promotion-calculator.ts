@@ -7,7 +7,7 @@ const a = K.promote(11, 4, 12, 'RUS');
 const b = K.promote(12, 10, 13, 'DCB');
 const c = K.promote(13, 3, 14, 'DCB');
 const lad = [[5, 7], [7, 9], [9, 11], [11, 12]].map(([f, t]) => ({ f, t, r: K.promote(f, 1, t, 'RUS') }));
-const pc = (x: number) => `${K.dec(x * 100, 1)} %`;
+const pc = (x: number) => `${K.dec(x * 100, 1)}%`;
 const short = K.P.career.wgiWeeks[0];
 
 export default defineGuide({
@@ -34,7 +34,7 @@ export default defineGuide({
 <h2>Worked promotion examples in the ${K.P.year} tables</h2>
 <p>The size of the raise depends on where you stand in your old grade. Low steps usually land at step 1 or 2 of the new grade with a large percentage gain, because the grades overlap less at the bottom. High steps land higher in the new grade, with a smaller percentage gain, because the two increments of your old grade are worth less than the gap between grades.</p>
 ${h.table(['Promotion', 'Area', 'Old rate', 'Two-step target', 'New step', 'New rate', 'Raise'], [[11, 4, 12, 'RUS'], [11, 8, 12, 'RUS'], [12, 3, 13, 'DCB'], [12, 10, 13, 'DCB'], [13, 3, 14, 'DCB'], [9, 5, 11, 'RUS']].map(([g, s, n, code]) => { const p = K.promote(g as number, s as number, n as number, code as string); return [`GS-${g}/${s} to GS-${n}`, K.area(code as string).short, K.usd(p.from.annual), K.usd(p.twoStepTarget), `Step ${p.to.step}`, K.usd(p.to.annual), `${K.usd(p.raise)} (${pc(p.raisePct)})`]; }), `${K.P.year} locality rates. The target is the old base rate plus two increments of the old grade, with the area's locality percentage.`, ['l', 'l', 'r', 'r', 'r', 'r', 'r'])}
-<p>Take the GS-12 step 10 in Washington-Baltimore. The GS-12 base step 10 rate is ${K.usd(B[11][9])}; two increments of ${K.usd(b.stepIncrement)} bring it to ${K.usd(B[11][9] + 2 * b.stepIncrement)} of base pay, and the area's ${K.dec(K.area('DCB').pct, 2)} % turns that into ${K.usd(b.twoStepTarget)}. GS-13 step ${b.to.step - 1} pays ${K.usd(K.pay(13, b.to.step - 1, 'DCB').annual)}, just short, so the employee lands at step ${b.to.step}, ${K.usd(b.to.annual)}. A GS-13 step 3 in the same area goes to GS-14 step ${c.to.step}, a raise of ${K.usd(c.raise)}.</p>
+<p>Take the GS-12 step 10 in Washington-Baltimore. The GS-12 base step 10 rate is ${K.usd(B[11][9])}; two increments of ${K.usd(b.stepIncrement)} bring it to ${K.usd(B[11][9] + 2 * b.stepIncrement)} of base pay, and the area's ${K.dec(K.area('DCB').pct, 2)}% turns that into ${K.usd(b.twoStepTarget)}. GS-13 step ${b.to.step - 1} pays ${K.usd(K.pay(13, b.to.step - 1, 'DCB').annual)}, just short, so the employee lands at step ${b.to.step}, ${K.usd(b.to.annual)}. A GS-13 step 3 in the same area goes to GS-14 step ${c.to.step}, a raise of ${K.usd(c.raise)}.</p>
 ${h.mini('promo', { t: 'Try a promotion from a high step', p: ['g', 's', 'ng'], d: { g: '12', s: '9', ng: '13', a: 'DCB' } })}
 <h2>Career ladders</h2>
 <p>Many professional and administrative series are classified at two-grade intervals below GS-11, so a trainee moves GS-5, GS-7, GS-9, GS-11, then GS-12 as the full-performance level. Clerical and technical series usually move one grade at a time. A career ladder lets the agency promote you without a new competitive announcement up to the full-performance grade written in the vacancy, but each promotion still depends on your performance, the work available and the agency's decision. Starting each rung at step 1 in Rest of U.S., the ${K.P.year} raises are:</p>

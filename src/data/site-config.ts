@@ -11,7 +11,7 @@ export const SITE_FOUNDED = '2026';
 export const LAST_UPDATED = '2026-10-19';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of GS pay and FERS retirement calculators built from the OPM salary tables and title 5 of the U.S. Code"};
-export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners rebuilds the 2026 General Schedule from the OPM salary tables, their XML data and the locality pay area definitions, county by county, and computes the FERS annuity from 5 U.S.C. 8412 to 8462: minimum retirement age by year of birth, the 1 % and 1.1 % multipliers, MRA+10 reductions, the supplement and its earnings test, survivor elections and the FERS COLA. Every one of the 8,700 cells of the 58 locality tables is checked against the OPM file before each release. We sell no product, take no appointment and ask for no e-mail."};
+export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners rebuilds the 2026 General Schedule from the OPM salary tables, their XML data and the locality pay area definitions, county by county, and computes the FERS annuity from 5 U.S.C. 8412 to 8462: minimum retirement age by year of birth, the 1% and 1.1% multipliers, MRA+10 reductions, the supplement and its earnings test, survivor elections and the FERS COLA. Every one of the 8,700 cells of the 58 locality tables is checked against the OPM file before each release. We sell no product, take no appointment and ask for no e-mail."};
 /** Sujets sur lesquels l'editeur est competent (schema.org knowsAbout). Ce sont les
  *  themes reellement traites par le site, pas une liste de mots-cles : un sujet
  *  declare ici sans page qui le couvre est une declaration fausse. */

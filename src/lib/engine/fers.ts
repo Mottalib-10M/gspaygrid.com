@@ -47,7 +47,7 @@ export function kindOf(age: number, service: number, mra: number, plan: Plan = '
   if (age >= 60 * 12 && yrs >= 20) return { kind: 'immediate', rule: 'Age 60 with 20 years' };
   if (age >= mra && yrs >= 30) return { kind: 'immediate', rule: 'MRA with 30 years' };
   if (earlyOut && ((age >= 50 * 12 && yrs >= 20) || yrs >= 25)) return { kind: 'earlyout', rule: 'Early retirement (VERA or discontinued service): age 50 with 20 years, or 25 years' };
-  if (age >= mra && yrs >= 10) return { kind: 'mra10', rule: 'MRA with 10 years: reduced 5 % a year under 62 unless postponed' };
+  if (age >= mra && yrs >= 10) return { kind: 'mra10', rule: 'MRA with 10 years: reduced 5% a year under 62 unless postponed' };
   if (yrs >= 5) return { kind: 'deferred', rule: 'Deferred: you leave with 5 years or more, the annuity starts later' };
   return { kind: 'none', rule: 'Fewer than 5 years of creditable service: no annuity, refund of contributions only' };
 }
@@ -56,10 +56,10 @@ export function kindOf(age: number, service: number, mra: number, plan: Plan = '
 export function multiplier(startAge: number, serviceYearsNoSick: number, plan: Plan, countedYears: number) {
   if (plan === 'special') {
     const first = Math.min(20, countedYears);
-    return { rate: (F.special.first20 * first + F.regular.base * Math.max(0, countedYears - 20)) / Math.max(countedYears, 1e-9), text: `${+(F.special.first20 * 100).toFixed(2)} % for the first 20 years, ${+(F.regular.base * 100).toFixed(2)} % after` };
+    return { rate: (F.special.first20 * first + F.regular.base * Math.max(0, countedYears - 20)) / Math.max(countedYears, 1e-9), text: `${+(F.special.first20 * 100).toFixed(2)}% for the first 20 years, ${+(F.regular.base * 100).toFixed(2)}% after` };
   }
   const enhanced = startAge >= F.regular.enhancedAge * 12 && serviceYearsNoSick >= F.regular.enhancedYears;
-  return { rate: enhanced ? F.regular.enhanced : F.regular.base, text: enhanced ? `${(F.regular.enhanced * 100).toFixed(1)} % (age ${F.regular.enhancedAge} with ${F.regular.enhancedYears} years)` : `${+(F.regular.base * 100).toFixed(2)} %` };
+  return { rate: enhanced ? F.regular.enhanced : F.regular.base, text: enhanced ? `${(F.regular.enhanced * 100).toFixed(1)}% (age ${F.regular.enhancedAge} with ${F.regular.enhancedYears} years)` : `${+(F.regular.base * 100).toFixed(2)}%` };
 }
 
 /** Estimated Social Security retirement benefit at 62, the base of the supplement (approximation). */
@@ -92,11 +92,11 @@ export function fers(i: FersIn): FersOut {
   const sick = kind === 'deferred' ? 0 : sickLeaveMonths(i.sickHours ?? 0);
   const counted = Math.floor(i.serviceMonths + sick); // whole months; extra days are dropped
   const countedYears = counted / 12;
-  // The 1.1 % test looks at the age at separation, not at the first payment (OPM, computation).
-  // 1.7 % only for a retirement under the special provisions themselves (5 U.S.C. 8415(e)).
+  // The 1.1% test looks at the age at separation, not at the first payment (OPM, computation).
+  // 1.7% only for a retirement under the special provisions themselves (5 U.S.C. 8415(e)).
   const m = multiplier(i.retireAgeMonths, i.serviceMonths / 12, plan === 'special' && rule.startsWith('Special provisions') ? 'special' : 'regular', countedYears);
   const gross = i.high3 * countedYears * m.rate;
-  // MRA+10 (and a deferred annuity taken at the MRA with 10 to 19 years): 5/12 % per month under 62,
+  // MRA+10 (and a deferred annuity taken at the MRA with 10 to 19 years): 5/12% per month under 62,
   // waived from 60 with 20 years.
   let agePct = 0;
   const reduced = kind === 'mra10' || (kind === 'deferred' && i.serviceMonths >= 120);
