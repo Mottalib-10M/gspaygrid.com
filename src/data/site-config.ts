@@ -8,7 +8,8 @@ export const CURRENCY = 'USD';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-19';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"en": "Independent publisher of GS pay and FERS retirement calculators built from the OPM salary tables and title 5 of the U.S. Code"};
 export const AUTHOR_DESC: Record<string, string> = {"en": "Radif Partners rebuilds the 2026 General Schedule from the OPM salary tables, their XML data and the locality pay area definitions, county by county, and computes the FERS annuity from 5 U.S.C. 8412 to 8462: minimum retirement age by year of birth, the 1% and 1.1% multipliers, MRA+10 reductions, the supplement and its earnings test, survivor elections and the FERS COLA. Every one of the 8,700 cells of the 58 locality tables is checked against the OPM file before each release. We sell no product, take no appointment and ask for no e-mail."};

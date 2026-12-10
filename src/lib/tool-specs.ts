@@ -209,11 +209,12 @@ export const SPECS: Record<string, (arg?: Record<string, number | string>) => To
   }),
   /* Earnings test alone */
   earnings: () => ({
-    inputs: [{ id: 'sup', label: 'Your supplement', def: 1300, unit: '$/mo', max: 5000 }, { id: 'earn', label: 'Wages or self-employment income', def: 40000, unit: '$', max: 1000000 }],
+    inputs: [{ id: 'sup', label: 'Your supplement', def: 1300, unit: '$/mo', max: 5000 }, { id: 'earn', label: 'Wages or self-employment income', def: 40000, unit: '$', max: 1000000 }, { kind: 'select', id: 'yr', label: 'Year the wages are earned', def: '2026', options: [{ value: '2026', label: '2026 (cut from July 2027)' }, { value: '2027', label: '2027 (cut from July 2028)' }] }],
     run: (v) => {
-      const yearly = n(v, 'sup') * 12, cut = Math.min(yearly, Math.max(0, Math.floor((n(v, 'earn') - P.ssa.earningsTest.exempt2026) / 2)));
-      return { label: 'Supplement after the 2026 earnings test', value: `${usd((yearly - cut) / 12)}/mo`, sub: `$1 withheld for every $2 earned above ${usd(P.ssa.earningsTest.exempt2026)}.`,
-        rows: [['Supplement before the test', usd(yearly), yearly], ['Withheld', cut ? `-${usd(cut)}` : usd(0), cut], ['Kept', usd(yearly - cut), yearly - cut], ['Earnings at which it is gone', usd(P.ssa.earningsTest.exempt2026 + 2 * yearly)]] };
+      const yr = s(v, 'yr') === '2027' ? 2027 : 2026, ex = yr === 2027 ? P.ssa.earningsTest.exempt2027 : P.ssa.earningsTest.exempt2026;
+      const yearly = n(v, 'sup') * 12, cut = Math.min(yearly, Math.max(0, Math.floor((n(v, 'earn') - ex) / 2)));
+      return { label: `Supplement after the ${yr} earnings test`, value: `${usd((yearly - cut) / 12)}/mo`, sub: `$1 withheld for every $2 earned above ${usd(ex)} in ${yr}, from July ${yr + 1}.`,
+        rows: [['Supplement before the test', usd(yearly), yearly], ['Withheld', cut ? `-${usd(cut)}` : usd(0), cut], ['Kept', usd(yearly - cut), yearly - cut], ['Earnings at which it is gone', usd(ex + 2 * yearly)]] };
     },
   }),
   /* Survivor election */

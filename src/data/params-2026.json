@@ -240,8 +240,9 @@
   "ssa": {
     "earningsTest": {
       "exempt2026": 24480,
-      "exempt2027": null,
-      "higher2026": 65160
+      "exempt2027": 25560,
+      "higher2026": 65160,
+      "higher2027": 67920
     },
     "wageBase": 184500,
     "bendPoints": [
@@ -533,6 +534,12 @@
       "url": "https://www.federalregister.gov/documents/2025/11/03/2025-19763/cost-of-living-increase-and-other-determinations-for-2026",
       "label": {
         "en": "SSA, cost-of-living increase and other determinations for 2026 (Federal Register)"
+      }
+    },
+    "ssa_rtea": {
+      "url": "https://www.ssa.gov/oact/cola/rtea.html",
+      "label": {
+        "en": "SSA, retirement earnings test exempt amounts (2027: $25,560 and $67,920)"
       }
     },
     "ssa_cola_2027": {
